@@ -2,8 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101214;color:#f6f7f8;font:15px Arial,sans-serif;--lime:#c0f851;--border:#34383c}main,nav{width:min(1100px,93%);margin:auto}nav,.row,button,.tabs{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}header{border-bottom:1px solid #2b2f32;background:#151719}nav{height:72px}strong{font:italic 950 21px Arial;letter-spacing:-.8px}i{color:var(--lime)}strong:before{content:"";display:inline-block;width:41px;height:21px;margin-right:10px;transform:skew(-24deg) translateY(3px);background:repeating-linear-gradient(90deg,var(--lime) 0 10px,transparent 10px 14px)}small,p,label,summary{color:#aeb4bc}small{font-size:13px}nav span{font:700 11px monospace;letter-spacing:1px;color:var(--lime);border:1px solid #465735;padding:7px 11px;border-radius:6px}h1{font-size:clamp(31px,4vw,44px);letter-spacing:-1.8px;margin:0 0 8px}p{margin:0;line-height:1.5}.intro{margin:34px 0 24px}.grid,.fields{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}section,dialog{background:#1b1e21;border:1px solid var(--border);border-radius:18px;padding:24px;min-width:0;color:white}h2{font-size:19px;letter-spacing:-.5px;margin:0 0 21px;display:flex;align-items:center;gap:11px}h2 b{font: bold 13px monospace;color:var(--lime);background:#303b25;border-radius:7px;padding:7px}button,input,textarea{font:inherit;color:inherit;border:1px solid #3b4046;border-radius:9px;background:#121416;padding:12px;width:100%;min-width:0}button{cursor:pointer;background:#292d31;justify-content:center;font-size:14px;font-weight:bold;width:auto}button:hover{filter:brightness(1.16)}:focus-visible{outline:2px solid var(--lime)}button:disabled{opacity:.5;cursor:wait}.primary,.active{background:var(--lime);color:#141907;border-color:transparent}.primary{width:100%;padding:15px;font-size:15px}#stage{display:grid;place-items:center;position:relative;background:radial-gradient(#2b3035 1px, transparent 1px) 0 0/15px 15px,#101315;min-height:326px;padding:32px 22px;border:1px dashed #454c50;border-radius:12px;cursor:pointer}#stage:before,#stage:after{content:"";position:absolute;inset:16px;background:linear-gradient(var(--lime),var(--lime)) left top/21px 2px no-repeat,linear-gradient(var(--lime),var(--lime)) left top/2px 21px no-repeat,linear-gradient(var(--lime),var(--lime)) right top/21px 2px no-repeat,linear-gradient(var(--lime),var(--lime)) right top/2px 21px no-repeat;pointer-events:none}#stage:after{transform:rotate(180deg)}canvas{width:min(100%,320px);max-height:350px;object-fit:contain;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.busy:after{animation:scan 1s alternate infinite}@keyframes scan{to{inset:44% 16px}}.tools{margin:15px 0}.tools button{flex:1}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}#status{font-size:13px;color:var(--lime);margin-top:19px;line-height:1.6}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}label,summary{display:block;font-size:13px}input,textarea{margin-top:7px;color:white;font-size:15px}textarea{resize:vertical;line-height:1.5}label.full{grid-column:1/-1}.tabs{gap:3px;background:#101214;border-radius:8px;padding:4px}.tabs button{padding:8px 11px;border:0;font-size:12px}.tabs button:not(.active){background:none;color:#adb3ba}.money{margin:18px 0}.money label{flex:1}.total{border-top:1px solid var(--border);padding:18px 0}.total b{font-size:25px;color:var(--lime)}footer{text-align:center;padding:21px;color:#90979f;font-size:13px}dialog{width:min(480px,94%)}dialog::backdrop{background:#000a}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}summary{cursor:pointer;margin-top:15px;text-decoration:underline}#raw{font-size:12px} @media(max-width:800px){.grid{grid-template-columns:1fr}section{padding:17px}.intro{margin:22px 0}.money{flex-wrap:wrap}.money label{min-width:115px}strong{font-size:17px}nav{height:60px}.tools button{padding:11px 5px}#stage{min-height:230px}}
 .tools button{width:auto;min-width:0;padding:13px 3px;font-size:14px;gap:6px}#sample{margin-top:14px;width:100%;background:transparent}#status{margin-top:12px}@media(max-width:430px){.tools button{font-size:13px}.tools svg{display:none}}.names{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.names button{font-size:12px;padding:6px;white-space:nowrap}.missing:placeholder-shown{border-color:#a88140}#apply{margin-top:8px}#raw{font:14px monospace}#plateNote{display:block;margin-top:6px;line-height:1.4;overflow-wrap:anywhere}#plateNote.warn{color:#ffca78}#plateView{grid-column:1/-1;width:100%;max-height:125px;border-radius:5px}</style>
-<header><nav><strong>NARASI <i>GARAGE</i></strong><span>TEST · V3.1</span></nav></header>
-<main><div class=intro><h1>Scan resi modifikasi</h1><p>Upload gambar atau paste screenshot dengan <b>Ctrl + V</b> untuk mengisi laporan otomatis.</p></div>
+<header><nav><strong>NARASI <i>GARAGE</i></strong><span>TEST · V3.2</span></nav></header>
+<main><div class=intro><h1>Scan resi modifikasi</h1><p>Langsung tekan <b>Ctrl + V</b> di halaman ini. Screenshot otomatis masuk dan dipindai tanpa klik tombol.</p></div>
 <div class=grid><section><h2><b>01</b> Screenshot resi</h2>
 <div id=stage role=button tabindex=0 aria-label="Pilih screenshot"><canvas id=pic width=900 height=920></canvas></div>
 <input type=file id=file accept="image/png,image/jpeg,image/webp" hidden>
@@ -220,8 +220,12 @@ function contrast(){
  }
  g.putImageData(p,0,0);return x
 }
+let pending=null
 async function scan(file){
- if(busy)return
+ if(busy){
+  if(file){pending=file;put('Screenshot baru diterima. Akan dipindai setelah proses ini selesai.')}
+  return
+ }
  ++request
  busy=true
  $('plate').value='';$('plateView').hidden=true;$('plateNote').textContent='Membaca plat…'
@@ -244,7 +248,9 @@ async function scan(file){
  }catch{worker=null}
  $('raw').value=scans.join('\n--- Scan 2 ---\n');$('details').hidden=false
  showReadings(scans)
- }catch{worker=null;$('plateNote').textContent='Plat belum terbaca.';display(readReceipt(''));put('Gagal memindai. Cek koneksi dan gambar, lalu coba lagi atau isi manual.')}finally{busy=false;$('stage').classList.remove('busy');for(let e of document.querySelectorAll('main button,section input,section textarea'))e.disabled=false}
+ }catch{worker=null;$('plateNote').textContent='Plat belum terbaca.';display(readReceipt(''));put('Gagal memindai. Cek koneksi dan gambar, lalu coba lagi atau isi manual.')}finally{busy=false;$('stage').classList.remove('busy');for(let e of document.querySelectorAll('main button,section input,section textarea'))e.disabled=false
+ if(pending){const next=pending;pending=null;void scan(next)}
+ }
 }
 $('sample').onclick=()=>scan();$('stage').onclick=$('upload').onclick=()=>$('file').click()
 $('stage').onkeydown=e=>{if(['Enter',' '].includes(e.key))$('file').click()}
@@ -268,12 +274,19 @@ $('paste').onclick=async()=>{
   if(id===request)put('Browser tidak dapat membaca clipboard. Tekan Ctrl + V langsung di halaman ini atau pilih Upload Gambar.')
  }
 }
-window.onpaste=e=>{
- if($('modal').open)return
- const f=Array.from(e.clipboardData.files).find(x=>x.type.startsWith('image/'))
- if(f){e.preventDefault();take(f)}
- else if(!e.target.closest('input,textarea')&&!busy)put('Salin gambar screenshot terlebih dahulu, lalu tekan Ctrl + V.')
-}
+window.addEventListener('paste',e=>{
+ const clip=e.clipboardData
+ if(!clip)return
+ const image=Array.from(clip.files||[]).find(f=>f.type.startsWith('image/'))||
+  Array.from(clip.items||[]).find(i=>i.kind==='file'&&i.type.startsWith('image/'))?.getAsFile()
+ if(image){
+  e.preventDefault()
+  if($('modal').open)$('modal').close()
+  take(image)
+ }else if(!e.target.closest?.('input,textarea,[contenteditable]')&&!busy){
+  put('Salin screenshot terlebih dahulu, lalu tekan Ctrl + V.')
+ }
+},true)
 window.ondragover=e=>e.preventDefault();window.ondrop=e=>{e.preventDefault();take(e.dataTransfer.files[0])}
 $('preview').onclick=()=>{
  $('report').textContent=['NARASI GARAGE • LAPORAN MODIFIKASI','',...Array.from($('fields').querySelectorAll('label'),l=>l.firstChild.textContent+' : '+(l.querySelector('input,textarea').value||'—')),'','Local : $NR '+fmt(num($('price').value)),(factor>1?'Total import (+50%)':'Total local')+' : '+$('total').textContent].join('\n')
