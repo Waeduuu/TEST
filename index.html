@@ -1,0 +1,174 @@
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Scan Resi · Narasi Garage</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101214;color:#f6f7f8;font:15px Arial,sans-serif;--lime:#c0f851;--border:#34383c}main,nav{width:min(1100px,93%);margin:auto}nav,.row,button,.tabs{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}header{border-bottom:1px solid #2b2f32;background:#151719}nav{height:72px}strong{font:italic 950 21px Arial;letter-spacing:-.8px}i{color:var(--lime)}strong:before{content:"";display:inline-block;width:41px;height:21px;margin-right:10px;transform:skew(-24deg) translateY(3px);background:repeating-linear-gradient(90deg,var(--lime) 0 10px,transparent 10px 14px)}small,p,label,summary{color:#aeb4bc}small{font-size:13px}nav span{font:700 11px monospace;letter-spacing:1px;color:var(--lime);border:1px solid #465735;padding:7px 11px;border-radius:6px}h1{font-size:clamp(31px,4vw,44px);letter-spacing:-1.8px;margin:0 0 8px}p{margin:0;line-height:1.5}.intro{margin:34px 0 24px}.grid,.fields{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}section,dialog{background:#1b1e21;border:1px solid var(--border);border-radius:18px;padding:24px;min-width:0;color:white}h2{font-size:19px;letter-spacing:-.5px;margin:0 0 21px;display:flex;align-items:center;gap:11px}h2 b{font: bold 13px monospace;color:var(--lime);background:#303b25;border-radius:7px;padding:7px}button,input,textarea{font:inherit;color:inherit;border:1px solid #3b4046;border-radius:9px;background:#121416;padding:12px;width:100%;min-width:0}button{cursor:pointer;background:#292d31;justify-content:center;font-size:14px;font-weight:bold;width:auto}button:hover{filter:brightness(1.16)}:focus-visible{outline:2px solid var(--lime)}button:disabled{opacity:.5;cursor:wait}.primary,.active{background:var(--lime);color:#141907;border-color:transparent}.primary{width:100%;padding:15px;font-size:15px}#stage{display:grid;place-items:center;position:relative;background:radial-gradient(#2b3035 1px, transparent 1px) 0 0/15px 15px,#101315;min-height:326px;padding:32px 22px;border:1px dashed #454c50;border-radius:12px;cursor:pointer}#stage:before,#stage:after{content:"";position:absolute;inset:16px;background:linear-gradient(var(--lime),var(--lime)) left top/21px 2px no-repeat,linear-gradient(var(--lime),var(--lime)) left top/2px 21px no-repeat,linear-gradient(var(--lime),var(--lime)) right top/21px 2px no-repeat,linear-gradient(var(--lime),var(--lime)) right top/2px 21px no-repeat;pointer-events:none}#stage:after{transform:rotate(180deg)}canvas{width:min(100%,320px);max-height:350px;object-fit:contain;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.busy:after{animation:scan 1s alternate infinite}@keyframes scan{to{inset:44% 16px}}.tools{margin:15px 0}.tools button{flex:1}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}#status{font-size:13px;color:var(--lime);margin-top:19px;line-height:1.6}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}label,summary{display:block;font-size:13px}input,textarea{margin-top:7px;color:white;font-size:15px}textarea{resize:vertical;line-height:1.5}label.full{grid-column:1/-1}.tabs{gap:3px;background:#101214;border-radius:8px;padding:4px}.tabs button{padding:8px 11px;border:0;font-size:12px}.tabs button:not(.active){background:none;color:#adb3ba}.money{margin:18px 0}.money label{flex:1}.total{border-top:1px solid var(--border);padding:18px 0}.total b{font-size:25px;color:var(--lime)}footer{text-align:center;padding:21px;color:#90979f;font-size:13px}dialog{width:min(480px,94%)}dialog::backdrop{background:#000a}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}summary{cursor:pointer;margin-top:15px;text-decoration:underline}#raw{font-size:12px} @media(max-width:800px){.grid{grid-template-columns:1fr}section{padding:17px}.intro{margin:22px 0}.money{flex-wrap:wrap}.money label{min-width:115px}strong{font-size:17px}nav{height:60px}.tools button{padding:11px 5px}#stage{min-height:230px}}
+.tools button{width:auto;min-width:0;padding:13px 3px;font-size:14px;gap:6px}#sample{margin-top:14px;width:100%;background:transparent}#status{margin-top:12px}@media(max-width:430px){.tools button{font-size:13px}.tools svg{display:none}}.names{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.names button{font-size:12px;padding:6px;white-space:nowrap}.missing:placeholder-shown{border-color:#a88140}#apply{margin-top:8px}#raw{font:14px monospace}</style>
+<header><nav><strong>NARASI <i>GARAGE</i></strong><span>● DEMO</span></nav></header>
+<main><div class=intro><h1>Scan resi modifikasi</h1><p>Upload gambar atau paste screenshot dengan <b>Ctrl + V</b> untuk mengisi laporan otomatis.</p></div>
+<div class=grid><section><h2><b>01</b> Screenshot resi</h2>
+<div id=stage role=button tabindex=0 aria-label="Pilih screenshot"><canvas id=pic width=900 height=920></canvas></div>
+<input type=file id=file accept="image/png,image/jpeg,image/webp" hidden>
+<div class="row tools"><button id=upload><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg>Upload Gambar</button><button id=paste class=primary><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1" fill="var(--lime)"/><path d="M9 12h6m-6 4h6"/></svg>Paste Screenshot</button></div>
+<small>PNG, JPG, WebP · Seret gambar atau tekan <b>Ctrl + V</b>.</small><button id=sample>Gunakan contoh</button>
+<div id=status role=status>Resi contoh siap dipindai.</div><details id=details hidden><summary>Periksa atau koreksi teks OCR</summary><textarea id=raw rows=9 aria-label="Teks OCR"></textarea><button id=apply>Isi ulang dari teks</button></details>
+</section><section><h2><b>02</b> Data modifikasi</h2><div class=fields id=fields>
+<label>Nama mekanik<input id=mechanic placeholder="Isi sekali"></label><label>Senior / Petinggi<input id=senior placeholder="Isi sekali"></label>
+<div class="names"><small>Nama yang diketik disimpan di browser ini.</small><button id=forget>Hapus nama</button></div><label>Nama customer<input id=customer placeholder="Nama customer"></label><label>Plat kendaraan<input id=plate placeholder="Nomor plat"></label>
+<label>Kendaraan<input id=car placeholder="Model kendaraan"></label><label>Jenis layanan<input id=kind placeholder="Jenis layanan"></label>
+<label class=full>Detail modifikasi<textarea rows=4 id=items placeholder="Daftar modifikasi dan harga"></textarea></label></div>
+<div class="row money"><label>Harga local ($NR)<input id=price inputmode=numeric placeholder="0"></label><div class=tabs><button id=local class=active>Local</button><button id=imp>Import +50%</button></div></div>
+<div class="row total"><span>Total pembayaran</span><b id=total>$NR 0</b></div>
+<button class=primary id=preview>Pratinjau Discord <span>→</span></button></section></div>
+<footer>Demo TEST · Gambar diproses di browser. Tidak ada laporan yang dikirim ke Discord.</footer></main>
+<dialog id=modal><div class=row><strong>Pratinjau Discord</strong><button id=closeBtn>Tutup</button></div><pre id=report></pre><button id=copy class=primary>Salin teks laporan</button></dialog>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script><script>
+const $=id=>document.getElementById(id),c=$('pic'),ctx=c.getContext('2d'),fmt=n=>n.toLocaleString('id-ID'),num=s=>Number(s.replace(/\D/g,'')),put=t=>$('status').textContent=t
+let factor=1,worker,busy=false
+function draw(){
+ c.width=900;c.height=920;ctx.fillStyle='#faf9f2';ctx.fillRect(0,0,900,920)
+ ctx.fillStyle='#151719'
+ function line(t,y,x=55,size=36){ctx.font='bold '+size+'px monospace';ctx.fillText(t,x,y)}
+ line('Mekanik : Rio Prima',76);line('Senior : Maya Jaya',137)
+ for(let y of [181,415,670]){ctx.setLineDash([13,9]);ctx.lineWidth=3;ctx.strokeStyle='#666';ctx.strokeRect(55,y,790,1)}
+ ;['Customer : James Draven','Vehicle  : Sultan RS','Plate    : NSG4025'].forEach((t,i)=>line(t,245+i*62))
+ ;['Engine Level 4','Transmission Level 3','Turbo','Brakes Level 3'].forEach((t,i)=>{line(t,474+i*52);line('$NR '+[50,35,45,20][i]+'.000',474+i*52,620)})
+ line('TOTAL',747,55,45);line('$NR 150.000',747,548,44)
+ for(let x=190;x<710;){let w=3+(x*x%11);ctx.fillRect(x,800,w,65);x+=w+5}
+}
+function calc(f=factor){factor=f;$('local').classList.toggle('active',f===1);$('imp').classList.toggle('active',f>1);$('total').textContent='$NR '+fmt(Math.round(num($('price').value)*f))}
+$('price').oninput=()=>calc();$('price').onblur=()=>{$('price').value=fmt(num($('price').value))};$('local').onclick=()=>calc(1);$('imp').onclick=()=>calc(1.5)
+const labels={
+ mechanic:'(?:nama )?(?:mekanik|mechanic|teknisi)',
+ senior:'(?:nama )?(?:senior(?: */ *petinggi)?|petinggi|supervisor)',
+ customer:'(?:nama )?(?:customer|custumer|cust|pelanggan|pemilik(?: kendaraan)?|pembeli|warga|client|owner|pemesan|customer name)|customer name|bill to',
+ plate:'(?:no[.]?|nomor) *(?:polisi|plat|pelat|kendaraan)|(?:license )?plate(?: number)?|(?:plat|pelat)(?: (?:nomor|kendaraan|mobil))?|nopol|number plate',
+ car:'(?:nama |model |jenis )?(?:kendaraan|mobil|motor)|vehicle(?: name| model)?|car(?: model)?|model',
+ kind:'jenis (?:layanan|modifikasi|modif|servis)|layanan|service(?: type)?|kategori',
+ price:'grand total|total(?: (?:pembayaran|biaya|harga|bayar|modifikasi|cost|price|tagihan))?|jumlah(?: harga| biaya)?|harga (?:local|lokal)|amount due'
+}
+const tag=Object.entries(labels).map(([key,v])=>[key,new RegExp('^(?:'+v+')(?:\\s*[:=|–—-]\\s*|\\s+|$)(.*)$','i')])
+const matchLabel=s=>tag.find(([,re])=>re.test(s))
+const performance=/\b(engine|transmission|brakes?|turbo|suspension|armor|mesin|rem|transmisi|suspensi|nitro|nos|ecu|tuning)\b/i
+const cosmetic=/\b(spoiler|bumper|wheels?|exhaust|velg|pelek|cat|warna|livery|body kit|paint|respray|hood|neon|kaca|knalpot|skirt|xenon|roof|horn|grille|fender|tint|rims?|ban|decal|bodykit)\b/i
+const money=/(?:\$\s*(?:NR)?|NR|RP\.?|IDR)\s*([0-9][0-9.,]*)|(?:^|\s)(\d{1,3}(?:[.,]\d{3})+|\d{4,})\s*$/i
+function readReceipt(t){
+ const data={mechanic:'',senior:'',customer:'',plate:'',car:'',kind:'',items:'',price:''},items=[]
+ const lines=t.replace(/：/g,':').split(/\n|\s+\|\s+(?=[a-z ]+[:=])/i).map(s=>s.replace(/^[^a-z0-9$]+/i,'').replace(/\s+/g,' ').trim()).filter(Boolean)
+ for(let i=0;i<lines.length;i++){
+  const s=lines[i],label=matchLabel(s)
+  if(label){
+   const [key,re]=label
+   let v=s.match(re)[1].trim()
+   if(!v&&lines[i+1]&&!matchLabel(lines[i+1]))v=lines[++i]
+   if(key==='price'){
+    let a=v.match(/\d{1,3}(?:[ . ,]\d{3})+|\d+/)
+    if(a&&num(a[0]))data.price=fmt(num(a[0]))
+   }else if(v&&!/^(isi manual|nama customer|nomor plat|model kendaraan|jenis layanan)$/i.test(v)){
+    data[key]=key==='plate'?v.toUpperCase():v
+   }
+   continue
+  }
+  if(/^(?:sub *total|diskon|discount|tax|pajak|bayar|saldo|invoice|harga|nomor resi|tanggal|waktu|total|cash|kembalian|no\.)/i.test(s))continue
+  if(!data.plate&&/^(?=[A-Z0-9]{5,9}$)(?=.*\d)(?=.*[A-Z])[A-Z0-9]+$/.test(s)){data.plate=s;continue}
+  if(performance.test(s)||cosmetic.test(s)||(/^[a-z]/i.test(s)&&money.test(s))){
+   let line=s
+   if(!money.test(s)&&/^(?:\$|NR|RP|\d{1,3}[.,]\d{3})/i.test(lines[i+1]||'')&&money.test(lines[i+1]))line+='  '+lines[++i]
+   items.push(line)
+  }
+ }
+ data.items=items.join('\n')
+ if(!data.kind)data.kind=[performance.test(data.items)?'Performance':'',cosmetic.test(data.items)?'Cosmetic':''].filter(Boolean).join(' + ')
+ return data
+}
+const profile=['mechanic','senior']
+function saved(k){try{return localStorage.getItem('test-resi:'+k)||''}catch{return ''}}
+for(const k of profile){
+ $(k).value=saved(k)
+ $(k).oninput=()=>{try{localStorage.setItem('test-resi:'+k,$(k).value.trim())}catch{put('Penyimpanan browser tidak tersedia.')}}
+}
+$('forget').onclick=()=>{for(const k of profile){$(k).value='';$(k).oninput()}put('Nama mekanik dan senior dihapus dari browser ini.')}
+function display(data){
+ const missing=[]
+ for(const [key,value] of Object.entries(data)){
+  const field=$(key)
+  field.value=value||(profile.includes(key)?saved(key):'')
+  field.classList.toggle('missing',!field.value)
+  if(!field.value)missing.push(field.parentNode.firstChild.textContent)
+ }
+ calc(1)
+ put(missing.length?'Belum terbaca: '+missing.join(', ')+'. Cek teks OCR atau lengkapi manual.':'✓ Semua kolom terisi. Periksa nama, plat dan harga sebelum menyalin.')
+}
+$('apply').onclick=()=>display($('raw').value.split('--- Scan 2 ---').map(readReceipt).reduce((a,b)=>{for(const k in a)if(!a[k])a[k]=b[k];return a}))
+function contrast(){
+ const x=document.createElement('canvas');x.width=c.width;x.height=c.height
+ const g=x.getContext('2d')
+ g.drawImage(c,0,0)
+ const p=g.getImageData(0,0,x.width,x.height),a=p.data
+ let avg=0
+ for(let i=0;i<a.length;i+=4)avg+=a[i+1]
+ const dark=avg/(x.width*x.height)<135
+ for(let i=0;i<a.length;i+=4){
+  let v=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)
+  a[i]=a[i+1]=a[i+2]=((dark?255-v:v)-128)*1.65+128
+ }
+ g.putImageData(p,0,0);return x
+}
+async function scan(file){
+ if(busy)return
+ ++request
+ busy=true
+ $('stage').classList.add('busy')
+ for(let e of document.querySelectorAll('main button,section input,section textarea'))e.disabled=true
+ $('details').hidden=true;put('Membaca gambar…')
+ try{
+ if(file){let img=await createImageBitmap(file),scale=Math.min(2,2600/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close()}else draw()
+ worker??=await Tesseract.createWorker('eng',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.1.2',langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',logger:m=>put(m.status==='recognizing text'?'Memindai resi '+Math.round(m.progress*100)+'%…':'Menyiapkan OCR…')})
+ await worker.setParameters({tessedit_pageseg_mode:'6'})
+ let t=(await worker.recognize(c)).data.text
+ let data=readReceipt(t)
+ if(file&&(!data.items||!data.price||!data.plate||!data.customer||!data.car)){
+  await worker.setParameters({tessedit_pageseg_mode:'11'})
+  const second=(await worker.recognize(contrast())).data.text,extra=readReceipt(second)
+  for(const key in data)if(!data[key]&&extra[key])data[key]=extra[key]
+  if(second.trim()&&second.trim()!==t.trim())t+='\n--- Scan 2 ---\n'+second
+ }
+ $('raw').value=t;$('details').hidden=false
+ display(data)
+ }catch{worker=null;display(readReceipt(''));put('Gagal memindai. Cek koneksi dan gambar, lalu coba lagi atau isi manual.')}finally{busy=false;$('stage').classList.remove('busy');for(let e of document.querySelectorAll('main button,section input,section textarea'))e.disabled=false}
+}
+$('sample').onclick=()=>scan();$('stage').onclick=$('upload').onclick=()=>$('file').click()
+$('stage').onkeydown=e=>{if(['Enter',' '].includes(e.key))$('file').click()}
+function take(f){if(f?.type.startsWith('image/'))scan(f);else put('Pilih file gambar.')}
+$('file').onchange=e=>{take(e.target.files[0]);e.target.value=''}
+let request=0
+$('paste').onclick=async()=>{
+ const id=++request
+ put('Mencari gambar di clipboard…')
+ try{
+  const entries=await navigator.clipboard.read()
+  for(const entry of entries){
+   const mime=entry.types.find(t=>t.startsWith('image/'))
+   if(!mime)continue
+   const blob=await entry.getType(mime)
+   if(id===request)take(blob)
+   return
+  }
+  if(id===request)put('Belum ada gambar di clipboard. Salin screenshot, lalu tekan Ctrl + V.')
+ }catch{
+  if(id===request)put('Browser tidak dapat membaca clipboard. Tekan Ctrl + V langsung di halaman ini atau pilih Upload Gambar.')
+ }
+}
+window.onpaste=e=>{
+ if($('modal').open)return
+ const f=Array.from(e.clipboardData.files).find(x=>x.type.startsWith('image/'))
+ if(f){e.preventDefault();take(f)}
+ else if(!e.target.closest('input,textarea')&&!busy)put('Salin gambar screenshot terlebih dahulu, lalu tekan Ctrl + V.')
+}
+window.ondragover=e=>e.preventDefault();window.ondrop=e=>{e.preventDefault();take(e.dataTransfer.files[0])}
+$('preview').onclick=()=>{
+ $('report').textContent=['NARASI GARAGE • LAPORAN MODIFIKASI','',...Array.from($('fields').querySelectorAll('label'),l=>l.firstChild.textContent+' : '+(l.lastElementChild.value||'—')),'','Local : $NR '+fmt(num($('price').value)),(factor>1?'Total import (+50%)':'Total local')+' : '+$('total').textContent].join('\n')
+ $('copy').textContent='Salin teks laporan';$('modal').showModal()
+}
+$('closeBtn').onclick=()=>$('modal').close()
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('report').textContent);$('copy').textContent='Tersalin ✓'}catch{window.getSelection().selectAllChildren($('report'));$('copy').textContent='Tekan Ctrl + C'}}
+draw()
+</script></html>
