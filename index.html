@@ -1,8 +1,8 @@
 <!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Scan Resi · Narasi Garage</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101214;color:#f6f7f8;font:15px Arial,sans-serif;--lime:#c0f851;--border:#34383c}main,nav{width:min(1100px,93%);margin:auto}nav,.row,button,.tabs{display:flex;align-items:center;gap:10px}nav,.row{justify-content:space-between}header{border-bottom:1px solid #2b2f32;background:#151719}nav{height:72px}strong{font:italic 950 21px Arial;letter-spacing:-.8px}i{color:var(--lime)}strong:before{content:"";display:inline-block;width:41px;height:21px;margin-right:10px;transform:skew(-24deg) translateY(3px);background:repeating-linear-gradient(90deg,var(--lime) 0 10px,transparent 10px 14px)}small,p,label,summary{color:#aeb4bc}small{font-size:13px}nav span{font:700 11px monospace;letter-spacing:1px;color:var(--lime);border:1px solid #465735;padding:7px 11px;border-radius:6px}h1{font-size:clamp(31px,4vw,44px);letter-spacing:-1.8px;margin:0 0 8px}p{margin:0;line-height:1.5}.intro{margin:34px 0 24px}.grid,.fields{display:grid;grid-template-columns:1fr 1.1fr;gap:20px}section,dialog{background:#1b1e21;border:1px solid var(--border);border-radius:18px;padding:24px;min-width:0;color:white}h2{font-size:19px;letter-spacing:-.5px;margin:0 0 21px;display:flex;align-items:center;gap:11px}h2 b{font: bold 13px monospace;color:var(--lime);background:#303b25;border-radius:7px;padding:7px}button,input,textarea{font:inherit;color:inherit;border:1px solid #3b4046;border-radius:9px;background:#121416;padding:12px;width:100%;min-width:0}button{cursor:pointer;background:#292d31;justify-content:center;font-size:14px;font-weight:bold;width:auto}button:hover{filter:brightness(1.16)}:focus-visible{outline:2px solid var(--lime)}button:disabled{opacity:.5;cursor:wait}.primary,.active{background:var(--lime);color:#141907;border-color:transparent}.primary{width:100%;padding:15px;font-size:15px}#stage{display:grid;place-items:center;position:relative;background:radial-gradient(#2b3035 1px, transparent 1px) 0 0/15px 15px,#101315;min-height:326px;padding:32px 22px;border:1px dashed #454c50;border-radius:12px;cursor:pointer}#stage:before,#stage:after{content:"";position:absolute;inset:16px;background:linear-gradient(var(--lime),var(--lime)) left top/21px 2px no-repeat,linear-gradient(var(--lime),var(--lime)) left top/2px 21px no-repeat,linear-gradient(var(--lime),var(--lime)) right top/21px 2px no-repeat,linear-gradient(var(--lime),var(--lime)) right top/2px 21px no-repeat;pointer-events:none}#stage:after{transform:rotate(180deg)}canvas{width:min(100%,320px);max-height:350px;object-fit:contain;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}.busy:after{animation:scan 1s alternate infinite}@keyframes scan{to{inset:44% 16px}}.tools{margin:15px 0}.tools button{flex:1}svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}#status{font-size:13px;color:var(--lime);margin-top:19px;line-height:1.6}.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}label,summary{display:block;font-size:13px}input,textarea{margin-top:7px;color:white;font-size:15px}textarea{resize:vertical;line-height:1.5}label.full{grid-column:1/-1}.tabs{gap:3px;background:#101214;border-radius:8px;padding:4px}.tabs button{padding:8px 11px;border:0;font-size:12px}.tabs button:not(.active){background:none;color:#adb3ba}.money{margin:18px 0}.money label{flex:1}.total{border-top:1px solid var(--border);padding:18px 0}.total b{font-size:25px;color:var(--lime)}footer{text-align:center;padding:21px;color:#90979f;font-size:13px}dialog{width:min(480px,94%)}dialog::backdrop{background:#000a}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}summary{cursor:pointer;margin-top:15px;text-decoration:underline}#raw{font-size:12px} @media(max-width:800px){.grid{grid-template-columns:1fr}section{padding:17px}.intro{margin:22px 0}.money{flex-wrap:wrap}.money label{min-width:115px}strong{font-size:17px}nav{height:60px}.tools button{padding:11px 5px}#stage{min-height:230px}}
-.tools button{width:auto;min-width:0;padding:13px 3px;font-size:14px;gap:6px}#sample{margin-top:14px;width:100%;background:transparent}#status{margin-top:12px}@media(max-width:430px){.tools button{font-size:13px}.tools svg{display:none}}.names{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.names button{font-size:12px;padding:6px;white-space:nowrap}.missing:placeholder-shown{border-color:#a88140}#apply{margin-top:8px}#raw{font:14px monospace}</style>
-<header><nav><strong>NARASI <i>GARAGE</i></strong><span>● DEMO</span></nav></header>
+.tools button{width:auto;min-width:0;padding:13px 3px;font-size:14px;gap:6px}#sample{margin-top:14px;width:100%;background:transparent}#status{margin-top:12px}@media(max-width:430px){.tools button{font-size:13px}.tools svg{display:none}}.names{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}.names button{font-size:12px;padding:6px;white-space:nowrap}.missing:placeholder-shown{border-color:#a88140}#apply{margin-top:8px}#raw{font:14px monospace}#plateNote{display:block;margin-top:6px;line-height:1.4;overflow-wrap:anywhere}#plateNote.warn{color:#ffca78}#plateView{grid-column:1/-1;width:100%;max-height:125px;border-radius:5px}</style>
+<header><nav><strong>NARASI <i>GARAGE</i></strong><span>TEST · V3</span></nav></header>
 <main><div class=intro><h1>Scan resi modifikasi</h1><p>Upload gambar atau paste screenshot dengan <b>Ctrl + V</b> untuk mengisi laporan otomatis.</p></div>
 <div class=grid><section><h2><b>01</b> Screenshot resi</h2>
 <div id=stage role=button tabindex=0 aria-label="Pilih screenshot"><canvas id=pic width=900 height=920></canvas></div>
@@ -12,7 +12,7 @@
 <div id=status role=status>Resi contoh siap dipindai.</div><details id=details hidden><summary>Periksa atau koreksi teks OCR</summary><textarea id=raw rows=9 aria-label="Teks OCR"></textarea><button id=apply>Isi ulang dari teks</button></details>
 </section><section><h2><b>02</b> Data modifikasi</h2><div class=fields id=fields>
 <label>Nama mekanik<input id=mechanic placeholder="Isi sekali"></label><label>Senior / Petinggi<input id=senior placeholder="Isi sekali"></label>
-<div class="names"><small>Nama yang diketik disimpan di browser ini.</small><button id=forget>Hapus nama</button></div><label>Nama customer<input id=customer placeholder="Nama customer"></label><label>Plat kendaraan<input id=plate placeholder="Nomor plat"></label>
+<div class="names"><small>Nama yang diketik disimpan di browser ini.</small><button id=forget>Hapus nama</button></div><label>Nama customer<input id=customer placeholder="Nama customer"></label><label>Plat kendaraan<input id=plate autocomplete="off" placeholder="Nomor plat"><small id=plateNote>Dicek dua kali saat scan.</small></label><canvas id=plateView hidden aria-label="Potongan baris plat dari resi"></canvas>
 <label>Kendaraan<input id=car placeholder="Model kendaraan"></label><label>Jenis layanan<input id=kind placeholder="Jenis layanan"></label>
 <label class=full>Detail modifikasi<textarea rows=4 id=items placeholder="Daftar modifikasi dan harga"></textarea></label></div>
 <div class="row money"><label>Harga local ($NR)<input id=price inputmode=numeric placeholder="0"></label><div class=tabs><button id=local class=active>Local</button><button id=imp>Import +50%</button></div></div>
@@ -21,6 +21,67 @@
 <footer>Demo TEST · Gambar diproses di browser. Tidak ada laporan yang dikirim ke Discord.</footer></main>
 <dialog id=modal><div class=row><strong>Pratinjau Discord</strong><button id=closeBtn>Tutup</button></div><pre id=report></pre><button id=copy class=primary>Salin teks laporan</button></dialog>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js"></script><script>
+async function readColumns(page){
+ const rows=(page.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines))
+ const heading=rows.find(l=>/\bplat\b/i.test(l.text)&&/terpasang/i.test(l.text))
+ let row=rows.find(l=>/\d\s*\/\s*\d+/.test(l.text)&&l.words.length>=2)
+ if(!heading&&!(/resi modifikasi|terpasang/i.test(page.text)&&row))return false
+ if(!row&&heading)row=rows[rows.indexOf(heading)+1]
+ if(!row)return false
+ const a=heading?.words.find(w=>/^plat$/i.test(w.text)),b=heading?.words.find(w=>/terpasang/i.test(w.text))
+ const idx=row.words.findIndex(w=>w.text.includes('/'))
+ const token=idx>0?row.words[idx-(row.words[idx].text.startsWith('/')&&/^\d+$/.test(row.words[idx-1].text)?2:1)]:null
+ const start=a?.bbox.x0??token?.bbox.x0,end=b?.bbox.x0??row.words[idx]?.bbox.x0
+ if(!(end>start))return false
+ const unit=(end-start)/116
+ const x=Math.round(start-4*unit),y=Math.round((row.bbox.y0+row.bbox.y1)/2-11.5*unit)
+ const w=Math.round(112*unit),h=Math.round(23*unit)
+ if(x<0||w<25||y<0||x+w>c.width||y+h>c.height)return false
+ const crop=$('plateView')
+ crop.width=w;crop.height=h
+ crop.getContext('2d').drawImage(c,x,y,w,h,0,0,w,h)
+ crop.hidden=false
+ function cut(left,width,scale){
+  const out=document.createElement('canvas');out.width=Math.round(width*scale/unit);out.height=23*scale
+  const g=out.getContext('2d')
+  g.filter='grayscale(1) invert(1) contrast(1.5)'
+  g.drawImage(c,left,y,width,h,0,0,out.width,out.height)
+  return out
+ }
+ await worker.setParameters({tessedit_pageseg_mode:'7'})
+ const read=async image=>(await worker.recognize(image)).data.text.trim()
+ const plateReads=[]
+ for(const size of [3,5,7]){
+  const result=(await read(cut(x,w,size))).toUpperCase().replace(/\s+/g,' ')
+  if(/^[A-Z0-9]+(?:[ -][A-Z0-9]+){0,2}$/.test(result)&&result.length>=2&&result.length<=12)plateReads.push(result)
+  if(plateReads.length>1&&plateReads[0]===plateReads[1])break
+ }
+ const matched=plateReads.find(v=>plateReads.filter(r=>r===v).length>=2)
+ const data=readReceipt(page.text)
+ data.plate=matched||''
+ const left=Math.round(x-190*unit),width=Math.round(188*unit)
+ if(left>=0)data.customer=await read(cut(left,width,5))
+ const header=row.text.trim()
+ if(!data.customer&&token)data.customer=header.slice(0,header.lastIndexOf(token.text)).trim()
+ const mods=[]
+ for(const l of rows.slice(rows.indexOf(row)+1)){
+  const line=l.text.replace(/^[^a-z0-9]+/i,'').trim()
+  if(/^total\b/i.test(line))break
+  if(/^stock\b/i.test(line)){mods.push('Stock $0');continue}
+  const item=line.match(/^(.+?)\s*\$\s*([0-9.,]+)/)
+  if(item)mods.push(item[1].trim().replace(/([a-z])lv[l1](?=$)/i,'$1 Lv 1').replace(/([a-z])lv(\d+)/i,'$1 Lv $2')+' $'+fmt(num(item[2])))
+ }
+ if(mods.length){
+  data.items=mods.join('\n')
+  data.kind=[performance.test(data.items)?'Performance':'',cosmetic.test(data.items)?'Cosmetic':''].filter(Boolean).join(' + ')
+ }
+ $('raw').value=['Customer: '+data.customer,'Plat: '+data.plate,data.items,'Total: '+data.price].join('\n')
+ $('details').hidden=false
+ display(data)
+ $('plateNote').textContent=matched?'Plat dibaca dari kolom tengah. Cocokkan dengan gambar di bawah.':'Bacaan berbeda. Periksa gambar plat di bawah dan isi manual.'
+ $('plateNote').classList.toggle('warn',!matched)
+ return true
+}
 const $=id=>document.getElementById(id),c=$('pic'),ctx=c.getContext('2d'),fmt=n=>n.toLocaleString('id-ID'),num=s=>Number(s.replace(/\D/g,'')),put=t=>$('status').textContent=t
 let factor=1,worker,busy=false
 function draw(){
@@ -59,22 +120,23 @@ function readReceipt(t){
    const [key,re]=label
    let v=s.match(re)[1].trim()
    if(!v&&lines[i+1]&&!matchLabel(lines[i+1]))v=lines[++i]
+   if(key==='plate')continue
    if(key==='price'){
     let a=v.match(/\d{1,3}(?:[ . ,]\d{3})+|\d+/)
     if(a&&num(a[0]))data.price=fmt(num(a[0]))
    }else if(v&&!/^(isi manual|nama customer|nomor plat|model kendaraan|jenis layanan)$/i.test(v)){
-    data[key]=key==='plate'?v.toUpperCase():v
+    data[key]=v
    }
    continue
   }
   if(/^(?:sub *total|diskon|discount|tax|pajak|bayar|saldo|invoice|harga|nomor resi|tanggal|waktu|total|cash|kembalian|no\.)/i.test(s))continue
-  if(!data.plate&&/^(?=[A-Z0-9]{5,9}$)(?=.*\d)(?=.*[A-Z])[A-Z0-9]+$/.test(s)){data.plate=s;continue}
   if(performance.test(s)||cosmetic.test(s)||(/^[a-z]/i.test(s)&&money.test(s))){
    let line=s
    if(!money.test(s)&&/^(?:\$|NR|RP|\d{1,3}[.,]\d{3})/i.test(lines[i+1]||'')&&money.test(lines[i+1]))line+='  '+lines[++i]
    items.push(line)
   }
  }
+ const plates=candidates(t);data.plate=plates.length===1?plates[0]:''
  data.items=items.join('\n')
  if(!data.kind)data.kind=[performance.test(data.items)?'Performance':'',cosmetic.test(data.items)?'Cosmetic':''].filter(Boolean).join(' + ')
  return data
@@ -97,7 +159,53 @@ function display(data){
  calc(1)
  put(missing.length?'Belum terbaca: '+missing.join(', ')+'. Cek teks OCR atau lengkapi manual.':'✓ Semua kolom terisi. Periksa nama, plat dan harga sebelum menyalin.')
 }
-$('apply').onclick=()=>display($('raw').value.split('--- Scan 2 ---').map(readReceipt).reduce((a,b)=>{for(const k in a)if(!a[k])a[k]=b[k];return a}))
+const plateLabel=/\b(?:(?:no\.?|nomor)\s*(?:polisi|pe?lat(?:\s+kendaraan)?)|(?:license\s+|number\s+|vehicle\s+)?plate(?:\s+(?:number|no\.?))?|pe?lat(?:\s+(?:nomor|kendaraan|mobil|motor))?|nopol)\b/i
+function candidates(text){
+ const rows=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean)
+ const results=new Set()
+ for(let i=0;i<rows.length;i++){
+  const m=plateLabel.exec(rows[i])
+  if(!m)continue
+  let value=rows[i].slice(m.index+m[0].length)
+  if(value&&!/^[\s:=：|#–—-]/.test(value))continue
+  value=value.replace(/^[\s:=：|#–—-]+/,'')
+  if(!value){
+   const next=rows[i+1]
+   if(!next||matchLabel(next)||/^(invoice|resi|cid|id|tanggal|waktu|kode|ref|order|bill|total)\b/i.test(next))continue
+   value=next
+  }
+  value=value.split(/\s*(?:[|;,]|\s+(?:customer|pemilik|vehicle|kendaraan|model|total|harga|mekanik|cid|resi|invoice|id)\b|\$)/i)[0].trim().replace(/^\[|\]$/g,'').replace(/\s+/g,' ').toUpperCase()
+  if(/^[A-Z0-9]+(?:[ -][A-Z0-9]+){0,2}$/.test(value)&&value.length>=2&&value.length<=12&&!/^(NUMBER|NOMOR|KENDARAAN|MOBIL|PLAT|PLATE|NO|ID|NOMOR PLAT|NOMOR POLISI|VEHICLE|CUSTOMER|TERPASANG|TOTAL)$/.test(value))results.add(value)
+ }
+ return [...results]
+}
+function plateDecision(scans){
+ const readings=scans.map(candidates)
+ const all=[...new Set(readings.flat())]
+ const agreed=readings.length>=2&&readings.every(v=>v.length===1)&&all.length===1
+ return {value:agreed?all[0]:'',all}
+}
+function showReadings(scans,manual=false){
+ const data=scans.map(readReceipt).reduce((a,b)=>{for(const k in a)if(!a[k])a[k]=b[k];return a})
+ const {value,all}=plateDecision(scans)
+ data.plate=manual&&all.length===1?all[0]:value
+ display(data)
+ const note=$('plateNote')
+ note.textContent=data.plate?(manual?'Plat dari teks yang diedit.':'Dua bacaan sama. Cocokkan dengan resi.'):(all.length?'Cek plat di resi. Hasil OCR: '+all.join(' / ')+'. Isi plat secara manual.':'Label plat belum terbaca. Isi sesuai resi.')
+ note.classList.toggle('warn',!data.plate)
+}
+$('plate').oninput=()=>{$('plateNote').textContent='Plat diedit manual.';$('plateNote').classList.remove('warn')}
+$('apply').onclick=()=>showReadings($('raw').value.split('--- Scan 2 ---'),true)
+function platePreview(page){
+ const lines=(page.blocks||[]).flatMap(b=>b.paragraphs||[]).flatMap(p=>p.lines||[])
+ const line=lines.find(l=>plateLabel.test(l.text))
+ if(!line)return
+ const {y0,y1}=line.bbox,h=y1-y0,top=Math.max(0,y0-8),bottom=Math.min(c.height,y1+(candidates(line.text).length?8:2*h+18))
+ const crop=$('plateView')
+ crop.width=c.width;crop.height=bottom-top
+ crop.getContext('2d').drawImage(c,0,top,c.width,bottom-top,0,0,c.width,bottom-top)
+ crop.hidden=false
+}
 function contrast(){
  const x=document.createElement('canvas');x.width=c.width;x.height=c.height
  const g=x.getContext('2d')
@@ -116,6 +224,7 @@ async function scan(file){
  if(busy)return
  ++request
  busy=true
+ $('plate').value='';$('plateView').hidden=true;$('plateNote').textContent='Membaca plat…'
  $('stage').classList.add('busy')
  for(let e of document.querySelectorAll('main button,section input,section textarea'))e.disabled=true
  $('details').hidden=true;put('Membaca gambar…')
@@ -123,17 +232,19 @@ async function scan(file){
  if(file){let img=await createImageBitmap(file),scale=Math.min(2,2600/Math.max(img.width,img.height));c.width=img.width*scale;c.height=img.height*scale;ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);img.close()}else draw()
  worker??=await Tesseract.createWorker('eng',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.1.2',langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',logger:m=>put(m.status==='recognizing text'?'Memindai resi '+Math.round(m.progress*100)+'%…':'Menyiapkan OCR…')})
  await worker.setParameters({tessedit_pageseg_mode:'6'})
- let t=(await worker.recognize(c)).data.text
- let data=readReceipt(t)
- if(file&&(!data.items||!data.price||!data.plate||!data.customer||!data.car)){
+ const first=(await worker.recognize(c,{}, {text:true,blocks:true})).data
+ try{if(await readColumns(first))return}catch{}
+ platePreview(first)
+ const scans=[first.text]
+ try{
   await worker.setParameters({tessedit_pageseg_mode:'11'})
-  const second=(await worker.recognize(contrast())).data.text,extra=readReceipt(second)
-  for(const key in data)if(!data[key]&&extra[key])data[key]=extra[key]
-  if(second.trim()&&second.trim()!==t.trim())t+='\n--- Scan 2 ---\n'+second
- }
- $('raw').value=t;$('details').hidden=false
- display(data)
- }catch{worker=null;display(readReceipt(''));put('Gagal memindai. Cek koneksi dan gambar, lalu coba lagi atau isi manual.')}finally{busy=false;$('stage').classList.remove('busy');for(let e of document.querySelectorAll('main button,section input,section textarea'))e.disabled=false}
+  const second=(await worker.recognize(contrast(),{},{text:true,blocks:true})).data
+  if($('plateView').hidden)platePreview(second)
+  scans.push(second.text)
+ }catch{worker=null}
+ $('raw').value=scans.join('\n--- Scan 2 ---\n');$('details').hidden=false
+ showReadings(scans)
+ }catch{worker=null;$('plateNote').textContent='Plat belum terbaca.';display(readReceipt(''));put('Gagal memindai. Cek koneksi dan gambar, lalu coba lagi atau isi manual.')}finally{busy=false;$('stage').classList.remove('busy');for(let e of document.querySelectorAll('main button,section input,section textarea'))e.disabled=false}
 }
 $('sample').onclick=()=>scan();$('stage').onclick=$('upload').onclick=()=>$('file').click()
 $('stage').onkeydown=e=>{if(['Enter',' '].includes(e.key))$('file').click()}
@@ -171,4 +282,5 @@ $('preview').onclick=()=>{
 $('closeBtn').onclick=()=>$('modal').close()
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('report').textContent);$('copy').textContent='Tersalin ✓'}catch{window.getSelection().selectAllChildren($('report'));$('copy').textContent='Tekan Ctrl + C'}}
 draw()
+
 </script></html>
